@@ -1,6 +1,7 @@
 This Node.js middlewares are a permission-checking modules designed for role-based access control in an Express.js application. By verifying the validity of a JSON Web Token (JWT) and checking user roles, it selectively grants access to specific routes and actions based on the user's role. This middleware enables secure access control for routes by ensuring that users have the correct permissions before accessing protected resources.
 
 **Middleware**: **checkPermissions**:
+
 **Features**:
 
 1. **Token Verification:**
