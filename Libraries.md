@@ -1,5 +1,7 @@
 * **Node.js**: A server-side JavaScript runtime.
 
+* **mysql2**: MySQL client for Node.js, facilitating database interaction.
+
 * **express**: Web application framework for Node.js.
 
 * **bcrypt**: Securely hashes passwords for storage.
