@@ -1,0 +1,2 @@
+# Home Page 
+Welcome to the **RentItOut** Project, a peer-to-peer rental platform aiming to connect people who want to rent items for their personal use, with the owners who provided them. Our platform provide a seamless experience for users to browse and rent a variety of everyday items provided by owners. 
