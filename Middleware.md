@@ -4,7 +4,7 @@ This Node.js middlewares are a permission-checking modules designed for role-bas
 
 **Features**:
 
-1.##  **Token Verification:**
+1. **Token Verification:**
 
 Checks for the presence of a JWT in the request's authorization header.
 Strips the "Bearer " prefix if present, leaving only the token itself.
