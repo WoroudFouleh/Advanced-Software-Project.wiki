@@ -1,25 +1,38 @@
-* **Node.js**: A server-side JavaScript runtime.
 
-* **mysql2**: MySQL client for Node.js, facilitating database interaction.
 
-* **express**: Web application framework for Node.js.
+**Node.js**: A server-side JavaScript runtime.
 
-* **bcrypt**: Securely hashes passwords for storage.
+**mysql2**: MySQL client for Node.js, facilitating database interaction.
 
-* **cookie-parser**: Middleware for parsing cookies in HTTP requests.
+**express**: Web application framework for Node.js.
 
-* **crypto-js**: Library for cryptographic algorithms and data encryption.
+**bcrypt**: Securely hashes passwords for storage.
 
-* **debug**: A small debugging utility for Node.js that helps in tracking debug logs.
+**cookie-parser**: Middleware for parsing cookies in HTTP requests.
 
-* **dotenv**: Loads environment variables from a .env file.
+**crypto-js**: Library for cryptographic algorithms and data encryption.
 
-* **http-errors**: Simplifies the creation of HTTP errors in Express applications.
+**debug**: A small debugging utility for Node.js that helps in tracking debug logs.
 
-* **jsonwebtoken**: Generates and verifies JSON Web Tokens for authentication.
+**dotenv**: Loads environment variables from a .env file.
 
-* **morgan**: HTTP request logger middleware for Node.js.
+**http-errors**: Simplifies the creation of HTTP errors in Express applications.
 
-* **pug**: Template engine for rendering dynamic HTML views.
+**jsonwebtoken**: Generates and verifies JSON Web Tokens for authentication.
 
-* **sequelize**: Promise-based Node.js ORM for various SQL dialects, facilitating database interaction.
+**morgan**: HTTP request logger middleware for Node.js.
+
+**pug**: Template engine for rendering dynamic HTML views.
+
+**sequelize**: Promise-based Node.js ORM for various SQL dialects, facilitating database interaction.
+
+**cron**: A scheduling library for Node.js, useful for running tasks at specific intervals.
+
+**stripe**: A Node.js library for integrating with the Stripe payment gateway, allowing for payment processing.
+
+**nodemailer**: A library for sending emails from Node.js applications, often used for notifications and password recovery.
+
+**request-ip**: A Node.js library for retrieving client IP addresses, helpful for logging and security purposes.
+
+**axios**: A promise-based HTTP client for Node.js, often used for making HTTP requests to APIs.
+
