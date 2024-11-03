@@ -118,9 +118,7 @@ The Revenue Model for Item Rentals defines how the platform generates revenue th
   - **Record Keeping**: Maintains accurate records of user bookings and reward points to ensure seamless transaction tracking and reward accumulation.
 
 ---
-Here's the documentation for the **Trust, Safety, and Verification** feature in a GitHub-style format:
 
----
 
 ### Core Feature: Trust, Safety, and Verification
 
