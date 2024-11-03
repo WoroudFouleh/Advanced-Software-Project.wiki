@@ -1,8 +1,3 @@
-Here's a structured way to document your authentication system on the wiki, with clear sections and bullet points for easy reading:
-
----
-
-# Authentication System Documentation
 
 This document provides an overview of the authentication system, which includes user registration, login, password reset, and token management using JSON Web Tokens (JWT). This system enhances security by encrypting passwords and supports role-based authentication across the application.
 
