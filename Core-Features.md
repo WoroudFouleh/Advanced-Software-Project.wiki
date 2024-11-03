@@ -118,3 +118,80 @@ The Revenue Model for Item Rentals defines how the platform generates revenue th
   - **Record Keeping**: Maintains accurate records of user bookings and reward points to ensure seamless transaction tracking and reward accumulation.
 
 ---
+Here's the documentation for the **Trust, Safety, and Verification** feature in a GitHub-style format:
+
+---
+
+### Core Feature: Trust, Safety, and Verification
+
+#### Feature Description
+The "Trust, Safety, and Verification" feature enhances transaction safety and reliability by using reviews and ratings to promote responsible behavior among users. It includes mechanisms for user verification, leaving feedback, and notifying item owners of any concerns. This feature also incorporates email notifications for low ratings to encourage item upkeep and user accountability.
+
+---
+
+#### Components of Trust, Safety, and Verification:
+
+**Model (models/reviewModel.js)**
+
+- **Table Name**: `reviews`
+- **Columns**:
+  - `username`: STRING - Identifier for the user leaving the review.
+  - `itemId`: INTEGER - ID of the item being reviewed.
+  - `reviewerId`: INTEGER - Primary Key for the review entry.
+  - `rating`: INTEGER - User’s rating of the item.
+  - `comment`: TEXT - Feedback comment on the item.
+
+---
+
+**Controller (controllers/RatingController.js)**
+
+1. **createRating**
+   - **Description**: Allows users to leave a rating and review for an item. Sends an email notification to the item owner if the rating is below 3.
+   - **Parameters**: `itemId` (ID of the item), `rating` (numeric rating), `comment` (feedback).
+   - **Database Operations**:
+     - Checks if the item exists in the `items` table.
+     - Inserts a new review entry into the `reviews` table.
+     - Retrieves the email of the item owner if the rating is low and sends a notification email.
+   - **Access Control**: Restricted to users with the "user" role.
+
+2. **deleteRating**
+   - **Description**: Enables users to delete their review for a specific item.
+   - **Parameters**: `itemId` (ID of the item being reviewed).
+   - **Database Operation**: Deletes the user’s review from the `reviews` table based on username and item ID.
+   - **Access Control**: Restricted to users with the "user" role.
+
+3. **admindeleteRating**
+   - **Description**: Allows admins to delete any user’s review.
+   - **Parameters**: `reviewerId` (ID of the reviewer), `itemId` (ID of the item being reviewed).
+   - **Database Operation**: Deletes the specified review from the `reviews` table.
+   - **Access Control**: Restricted to users with the "admin" role.
+
+4. **updateReview**
+   - **Description**: Allows users to update their existing review for an item.
+   - **Parameters**: `itemId` (ID of the item), `rating` (updated rating), `comment` (updated feedback).
+   - **Database Operation**: Updates the rating and comment fields in the `reviews` table.
+   - **Access Control**: Restricted to users with the "user" role.
+
+5. **getAllRating**
+   - **Description**: Fetches all reviews in the system for administrative review.
+   - **Database Operation**: Selects and joins the `reviews` and `items` tables to retrieve all reviews.
+   - **Access Control**: Restricted to users with the "admin" role.
+
+6. **getRatingsByItemId**
+   - **Description**: Retrieves all reviews for a specific item.
+   - **Parameters**: `itemId` (ID of the item).
+   - **Database Operation**: Joins the `reviews` and `items` tables to get details of the item and all associated reviews.
+   - **Access Control**: Available to all users.
+
+---
+
+**Router (routes/ratingRouter.js)**
+
+- **Routes**:
+  - `POST /Review`: Calls `createRating` to add a new rating.
+  - `DELETE /deletereview`: Calls `deleteRating` to remove a user's review.
+  - `DELETE /admindeleteReview`: Calls `admindeleteRating` for admin to delete a review.
+  - `GET /allReviews`: Calls `getAllRating` to retrieve all reviews.
+  - `PUT /updatereview`: Calls `updateReview` to modify an existing review.
+  - `GET /getRatingsByItemId`: Calls `getRatingsByItemId` to fetch reviews for a specific item.
+
