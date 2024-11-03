@@ -1,4 +1,3 @@
-Here's the layout of the **Item Listings for Rent** feature with its **Model**, **Controller**, and **Routes**:
 
 ---
 
@@ -62,8 +61,6 @@ The "Item Listings for Rent" feature allows users to view and search for items a
    - **Description**: Filters items based on criteria like category, price range, and availability.
 
 
-Here's an overview of the **Revenue Model for Item Rentals** feature, including its components, fee calculation, points system, discount levels, calculation functions, and integration with the booking process.
-
 ---
 
 ### Core Feature: Revenue Model for Item Rentals
@@ -121,5 +118,3 @@ The Revenue Model for Item Rentals defines how the platform generates revenue th
   - **Record Keeping**: Maintains accurate records of user bookings and reward points to ensure seamless transaction tracking and reward accumulation.
 
 ---
-
-This setup provides a user-friendly and engaging rental process, supporting a revenue model that combines transparent fees with a loyalty rewards system to increase customer retention and repeat usage.
