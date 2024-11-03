@@ -1,0 +1,125 @@
+### Admin
+
+**(controllers/userController.js)**
+- **addUser**
+  - Adds a new user to the system.
+  - Validates input data and requires admin authorization.
+  - Encrypts password using bcrypt before saving.
+
+- **getAllUsers**
+  - Retrieves all users in the database.
+  - Restricted to admin view only.
+
+- **deleteUser**
+  - Deletes a user from the system.
+  - Requires admin authorization and validates user existence.
+
+- **updateUser**
+  - Updates a user’s information.
+  - Allows only admins to perform this action, encrypting password if changed.
+
+- **getUserRolePercentages**
+  - Retrieves distribution statistics for user roles (Admin, Owner, User, Delivery).
+  - Restricted to admin view for platform user analysis.
+
+**(controllers/itemController.js)**
+- **createItem**
+  - Allows admins to create items, associating them with specified owner’s username.
+
+- **getAllItems**
+  - Enables admins to view all items in the system.
+
+- **getItemById**
+  - Grants admins access to any item by ID.
+
+- **updateItem**
+  - Admins can modify any item’s details and save changes to the database.
+
+- **deleteItem**
+  - Permits admins to delete any item after ownership validation.
+
+- **filterItems**
+  - Admins can filter and access items based on various criteria.
+
+**(controllers/statisticsController.js)**
+- **getRevenueStatistics**
+  - Provides overall revenue statistics including bookings and platform fees for admin analysis.
+
+- **getDailyRevenue**
+  - Shows daily breakdowns of bookings, revenue, and fees for trend analysis.
+
+**(controllers/discountLevelController.js)**
+- **getAllDiscountLevels**
+  - Retrieves all discount levels, restricted to admin view.
+
+- **getDiscountLevelById**
+  - Allows admins to view specific discount levels.
+
+- **createDiscountLevel**
+  - Enables admins to set discount levels based on point thresholds.
+
+- **updateDiscountLevel**
+  - Admins can update point thresholds and percentages for discounts.
+
+- **deleteDiscountLevel**
+  - Grants admins the ability to remove discount levels from the system.
+
+**(controllers/userPointsHistoryController.js)**
+- **getAllUserPointsHistory**
+  - Allows admins to view the entire user points history.
+
+- **addUserPointsHistory**
+  - Enables admins to add records for rewards given to users.
+
+- **updateUserPointsHistory**
+  - Grants admins control to update points history entries.
+
+- **deleteUserPointsHistory**
+  - Permits admins to delete any points history entry.
+
+---
+
+### User
+
+**(controllers/userController.js)**
+- **getOwnProfile**
+  - Retrieves the profile of the logged-in user, restricted to user access.
+
+- **updateOwnProfile**
+  - Allows users to update their profile, encrypting password if changed.
+
+- **deleteOwnAccount**
+  - Allows users to delete their account, removing data from the database.
+
+- **searchUser**
+  - Searches users by username or role, providing filtered results.
+
+**(controllers/itemController.js)**
+- **getAllItems**
+  - Provides users access to all items without restriction.
+
+- **getItemById**
+  - Allows users to view item details by ID.
+
+- **filterItems**
+  - Enables users to search and filter items based on criteria.
+
+---
+
+### Owner
+
+**(controllers/itemController.js)**
+- **createItem**
+  - Allows owners to create items associated with their username.
+
+- **getItemById**
+  - Retrieves specific items owned by the requester.
+
+- **updateItem**
+  - Updates details of items owned by the requester, saving changes.
+
+- **deleteItem**
+  - Allows owners to delete items they own.
+
+- **filterItems**
+  - Provides filtering options to view specific items owned by the requester.
