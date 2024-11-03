@@ -193,3 +193,68 @@ The "Trust, Safety, and Verification" feature enhances transaction safety and re
   - `PUT /updatereview`: Calls `updateReview` to modify an existing review.
   - `GET /getRatingsByItemId`: Calls `getRatingsByItemId` to fetch reviews for a specific item.
 
+
+---
+
+### Core Feature: Insurance and Damage Protection
+
+#### Feature Description
+The "Insurance and Damage Protection" feature provides a layer of security for both item owners and renters by associating an insurance record with each booking. This insurance mechanism records user identification to facilitate potential claims and encourages responsible usage. Only admins can view or delete insurance records to ensure data privacy and secure handling of sensitive information.
+
+---
+
+#### Components of Insurance and Damage Protection
+
+**Booking Integration (createBooking function)**
+
+- **Key Functionality**:
+  - During the booking process, users must provide an `idnumber` for insurance purposes.
+  - A specific format check (`^PAL\d{4}$`) validates the `idnumber`.
+  - The system checks if the user has a recent insurance record with the same ID; if so, it uses the existing `idnumber` for this booking.
+  - Inserts a new insurance record associated with the booking when required.
+
+---
+
+**Insurance Model (models/insuranceModel.js)**
+
+- **Table Name**: `insurance`
+- **Columns**:
+  - `user_id`: INTEGER - Identifier for the user.
+  - `idnumber`: STRING - Unique identifier for the insurance record, provided by the user in a specific format.
+  - `bookingid`: INTEGER - ID of the associated booking.
+
+- **Model Functions**:
+  - `getAllInsurance`: Retrieves all insurance records.
+  - `getInsuranceByUserId`: Fetches insurance records associated with a specific user.
+  - `deleteInsuranceById`: Deletes an insurance record by its ID.
+
+---
+
+**Insurance Controller (controllers/insuranceController.js)**
+
+1. **getAllInsurance**
+   - **Description**: Retrieves all insurance records in the system for administrative review.
+   - **Access Control**: Restricted to users with the "admin" role.
+
+2. **deleteInsuranceById**
+   - **Description**: Allows an admin to delete a specific insurance record.
+   - **Parameters**: `id` (ID of the insurance record to delete).
+   - **Database Operation**: Deletes the specified insurance record from the `insurance` table.
+   - **Access Control**: Restricted to users with the "admin" role.
+
+3. **getInsuranceByUserId**
+   - **Description**: Fetches all insurance records associated with a specific user.
+   - **Parameters**: `user_id` (ID of the user).
+   - **Database Operation**: Retrieves insurance records based on `user_id`.
+   - **Access Control**: Restricted to users with the "admin" role.
+
+---
+
+**Insurance Router (routes/insuranceRoutes.js)**
+
+- **Routes**:
+  - `GET /insurance`: Calls `getAllInsurance` to retrieve all insurance records (admin only).
+  - `GET /insurance/:user_id`: Calls `getInsuranceByUserId` to fetch insurance records for a specific user (admin only).
+  - `DELETE /insurance`: Calls `deleteInsuranceById` to remove an insurance record by its ID (admin only).
+
+
