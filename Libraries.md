@@ -24,8 +24,6 @@
 
 * **pug**: Template engine for rendering dynamic HTML views.
 
-* **sequelize**: Promise-based Node.js ORM for various SQL dialects, facilitating database interaction.
-
 * **cron**: A scheduling library for Node.js, useful for running tasks at specific intervals.
 
 * **stripe**: A Node.js library for integrating with the Stripe payment gateway, allowing for payment processing.
