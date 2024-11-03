@@ -257,4 +257,69 @@ The "Insurance and Damage Protection" feature provides a layer of security for b
   - `GET /insurance/:user_id`: Calls `getInsuranceByUserId` to fetch insurance records for a specific user (admin only).
   - `DELETE /insurance`: Calls `deleteInsuranceById` to remove an insurance record by its ID (admin only).
 
+---
 
+### Core Feature: User Experience and Recommendations
+
+#### Feature Description
+This feature enhances the user experience by analyzing user booking patterns and providing tailored recommendations. By tracking categories of items each user frequently books, the platform can prioritize displaying items from the most booked categories, thereby improving the relevance of item suggestions for each user. 
+
+---
+
+#### Components of User Experience and Recommendations
+
+**Booking Integration (createBooking function)**
+
+- **Key Functionality**:
+  - Each time a user books an item, the system updates their preferred item categories in the `user_category_orders` table.
+  - This information is used to track the number of orders a user places per category and update the timestamp of their last booking within that category.
+
+- **Database Operations**:
+  - **Insert/Update User Category Order**: A query inserts a new record in `user_category_orders` or updates the `order_count` and `last_order_date` if the record already exists.
+
+    ```javascript
+    const userCategoryOrderQuery = `
+        INSERT INTO user_category_orders (user_id, category, order_count, last_order_date)
+        VALUES (?, ?, 1, CURRENT_TIMESTAMP)
+        ON DUPLICATE KEY UPDATE
+            order_count = order_count + 1,
+            last_order_date = CURRENT_TIMESTAMP;
+    `;
+    await db.execute(userCategoryOrderQuery, [userId, category]);
+    ```
+
+---
+
+**Item Retrieval with Recommendations (getAllItems function)**
+
+- **Key Functionality**:
+  - When retrieving items for a user, the system sorts items by the categories the user has most frequently ordered.
+  - This personalized ordering of items allows the user to see items from their favorite categories first, making item browsing more relevant and efficient.
+
+- **Database Query**:
+  - A `LEFT JOIN` is performed between the `items` and `user_category_orders` tables to associate each item with the user’s `order_count` for that category.
+  - Items are ordered by `order_count` in descending order, ensuring that items from frequently ordered categories appear at the top of the list.
+
+    ```javascript
+    const query = `
+        SELECT items.*, COALESCE(user_category_orders.order_count, 0) AS order_count
+        FROM items
+        LEFT JOIN user_category_orders 
+        ON items.category = user_category_orders.category AND user_category_orders.user_id = ?
+        ORDER BY order_count DESC
+    `;
+    const [items] = await db.execute(query, [userId]);
+    ```
+
+---
+
+**User Category Orders Table Structure**
+
+- **Table Name**: `user_category_orders`
+- **Columns**:
+  - `user_id`: INTEGER - ID of the user.
+  - `category`: STRING - The category of the item.
+  - `order_count`: INTEGER - Tracks the number of times a user has ordered from this category.
+  - `last_order_date`: TIMESTAMP - Records the last order date for this category.
+
+---
