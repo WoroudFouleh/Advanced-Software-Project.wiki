@@ -8,13 +8,13 @@ This Node.js middlewares are a permission-checking modules designed for role-bas
 
 Checks for the presence of a JWT in the request's authorization header.
 Strips the "Bearer " prefix if present, leaving only the token itself.
-Verifies the token using a predefined secret key (in this : '789'). If the token is invalid or expired, the middleware denies access.
+Verifies the token using a predefined secret key ('789'). If the token is invalid or expired, the middleware denies access.
 
 2.  **User Role-Based Access Control:**
 Retrieves the user's role from the token payload and grants or denies access to routes based on specific permissions for each role.
 
 3.  **Role-Specific Permissions:**
-* **Admin**: Almost Full access to all routes, as this role is granted unrestricted permissions.
+* **Admin**: Almost full access to all routes, as this role is granted unrestricted permissions.
 * **Owner**: Limited permissions, with access to:
 * Viewing all items and specific item details.
 * Adding, updating, and deleting their items.
