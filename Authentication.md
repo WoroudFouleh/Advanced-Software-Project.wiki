@@ -72,4 +72,3 @@ This document provides an overview of the authentication system, which includes 
 
 --- 
 
-This format should be effective for your wiki page, making the information easy to understand and navigate for developers and collaborators. Let me know if you'd like further customization!
