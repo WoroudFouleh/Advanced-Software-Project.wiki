@@ -11,7 +11,7 @@ The `getGeoLocation` function retrieves geolocation data based on an IP address,
 
 ### Usage
 ```javascript
-const { getGeoLocation } = require('path/to/your/module');
+const { getGeoLocation } = require('../models/LogisticsTemp');
 
 getGeoLocation('IP_ADDRESS')
     .then(location => console.log(location))
@@ -52,7 +52,7 @@ The `sendNotification` function sends an email notification to a user, using `no
 
 ### Usage
 ```javascript
-const { sendNotification } = require('path/to/your/module');
+const { sendNotification } = require('../models/LogisticsTemp');
 
 sendNotification(userId, 'Your message here')
     .then(() => console.log('Notification sent'))
@@ -93,7 +93,7 @@ The `processPayment` function processes a payment for a logistics service using 
 
 ### Usage
 ```javascript
-const { processPayment } = require('path/to/your/module');
+const { processPayment } = require('../models/LogisticsTemp');
 
 app.post('/payment', processPayment);
 ```
