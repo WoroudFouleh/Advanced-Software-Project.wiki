@@ -88,6 +88,17 @@
 - **getRatingsByItemId**
   - View all ratings associated with a specific item.
 
+**(controllers/insuranceController.js)**
+
+- **getAllInsurance**
+  - View all insurance records across the platform.
+
+- **deleteInsuranceById**
+  - Delete any insurance record by ID after validation.
+
+- **getInsuranceByUserId**
+  - View insurance records associated with a specific user ID.
+
 ---
 
 ### User
