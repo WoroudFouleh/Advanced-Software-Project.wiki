@@ -98,6 +98,15 @@
 
 - **getInsuranceByUserId**
   - View insurance records associated with a specific user ID.
+Here's the **Discount Controller** structure with a brief explanation for each function according to the roles:
+
+**(controllers/discountController.js)**
+
+- **addDiscount**  
+  Allows admins to add a new discount to a specified item in the system.
+
+- **getDiscounts**  
+  Admins can retrieve all discounts associated with a specific item.
 
 ---
 
@@ -163,3 +172,11 @@
 
 - **getRatingsByItemId**
   - View ratings for items they own.
+
+**(controllers/discountController.js)**
+
+- **addDiscount**  
+  Allows Owners to add a new discount to their own items in the system.
+
+- **getDiscounts**  
+  Owners can access discounts that apply to their own items.
