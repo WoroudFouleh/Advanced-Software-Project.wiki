@@ -77,7 +77,7 @@
 - **deleteUserPointsHistory**
   - Permits admins to delete any points history entry.
 
-#### *(controllers/reviewsController.js)*
+ **(controllers/reviewsController.js)**
 
 - **getAllRating**
   - View all reviews across the platform.
@@ -115,7 +115,7 @@
 - **filterItems**
   - Enables users to search and filter items based on criteria.
 
-#### *(controllers/reviewsController.js)*
+ **(controllers/reviewsController.js)**
 
 - **createRating**
   - Submit a rating for an item they’ve used.
@@ -148,7 +148,7 @@
 - **filterItems**
   - Provides filtering options to view specific items owned by the requester.
 
-#### *(controllers/reviewsController.js)*
+ **(controllers/reviewsController.js)**
 
 - **getRatingsByItemId**
   - View ratings for items they own.
