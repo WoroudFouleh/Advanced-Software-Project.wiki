@@ -131,7 +131,23 @@
 
 - **deletePricingRule**  
    - Admin has permission to delete any pricing rule as necessary, ensuring compliance with platform-wide policies.
+**(controllers/seasonController.js)**
 
+- **createSeason**
+  - Allows the admin to add a new season to the system.
+  - Requires admin authorization and validates input data to ensure all necessary season information is provided.
+
+- **getAllSeasons**
+  - Retrieves a list of all seasons stored in the database.
+  - Accessible only to the admin to manage and review all season data.
+
+- **updateSeason**
+  - Updates specific details of an existing season, such as start and end dates.
+  - Requires admin authorization and checks that the season exists before applying updates to prevent errors.
+
+- **deleteSeason**
+  - Removes a season from the database based on its ID.
+  - Requires admin authorization and verifies the season’s existence before deletion to ensure data integrity.
 ---
 
 ### User
