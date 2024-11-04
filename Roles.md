@@ -103,10 +103,19 @@ Here's the **Discount Controller** structure with a brief explanation for each f
 **(controllers/discountController.js)**
 
 - **addDiscount**  
-  Allows admins to add a new discount to a specified item in the system.
+  - Allows admins to add a new discount to a specified item in the system.
 
 - **getDiscounts**  
-  Admins can retrieve all discounts associated with a specific item.
+  - Admins can retrieve all discounts associated with a specific item.
+
+**(controllers/notificationsController.js)**
+
+- **getAllNotifications**  
+   - Allows the admin to view all notifications for a specific user based on `notificationId`, including notifications related to bookings between users and owners.
+
+- **getNotificationByIdHandler**  
+    - Grants the admin access to view the details of a specific notification by `notificationId`, whether it's related to any user or owner.
+
 
 ---
 
@@ -176,7 +185,15 @@ Here's the **Discount Controller** structure with a brief explanation for each f
 **(controllers/discountController.js)**
 
 - **addDiscount**  
-  Allows Owners to add a new discount to their own items in the system.
+  - Allows Owners to add a new discount to their own items in the system.
 
 - **getDiscounts**  
-  Owners can access discounts that apply to their own items.
+  - Owners can access discounts that apply to their own items.
+
+**(controllers/notificationsController.js)**
+
+- **getAllNotifications**  
+  - Allows the owner to view all notifications related to their items, such as booking notifications made by users. The owner can see all notifications linked to their items.
+
+- **getNotificationByIdHandler**  
+  - Allows the owner to access the details of a specific notification by `notificationId`, enabling them to view booking details related to their items by users (such as the username of the booking user and booking date).
