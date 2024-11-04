@@ -77,6 +77,17 @@
 - **deleteUserPointsHistory**
   - Permits admins to delete any points history entry.
 
+#### *(controllers/reviewsController.js)*
+
+- **getAllRating**
+  - View all reviews across the platform.
+
+- **admindeleteRating**
+  - Delete any review after validating its existence.
+
+- **getRatingsByItemId**
+  - View all ratings associated with a specific item.
+
 ---
 
 ### User
@@ -104,6 +115,19 @@
 - **filterItems**
   - Enables users to search and filter items based on criteria.
 
+#### *(controllers/reviewsController.js)*
+
+- **createRating**
+  - Submit a rating for an item they’ve used.
+
+- **deleteRating**
+  - Delete their own reviews, restricted by user ownership of the review.
+
+- **updateReview**
+  - Modify their own reviews, ensuring only the creator can update.
+
+- **getRatingsByItemId**
+  - View reviews for a specific item.
 ---
 
 ### Owner
@@ -123,3 +147,8 @@
 
 - **filterItems**
   - Provides filtering options to view specific items owned by the requester.
+
+#### *(controllers/reviewsController.js)*
+
+- **getRatingsByItemId**
+  - View ratings for items they own.
