@@ -98,7 +98,6 @@
 
 - **getInsuranceByUserId**
   - View insurance records associated with a specific user ID.
-Here's the **Discount Controller** structure with a brief explanation for each function according to the roles:
 
 **(controllers/discountController.js)**
 
@@ -116,6 +115,22 @@ Here's the **Discount Controller** structure with a brief explanation for each f
 - **getNotificationByIdHandler**  
     - Grants the admin access to view the details of a specific notification by `notificationId`, whether it's related to any user or owner.
 
+**(controllers/pricingRulesController.js)**
+
+- **getAllPricingRules**  
+   - Allows the admin to view all pricing rules across the platform, including rules set by different owners for their items.
+
+- **getPricingRuleById**  
+   - Grants the admin access to view detailed information of a specific pricing rule by pricingRuleId, regardless of which owner created it.
+
+- **createPricingRule**  
+   - Admin has the permission to create new pricing rules if needed. This can include setting global rules applicable for special cases or seasons.
+
+- **updatePricingRule**  
+   - Admin can update any existing pricing rule, including those set by individual owners, for oversight and standardization purposes.
+
+- **deletePricingRule**  
+   - Admin has permission to delete any pricing rule as necessary, ensuring compliance with platform-wide policies.
 
 ---
 
@@ -197,3 +212,24 @@ Here's the **Discount Controller** structure with a brief explanation for each f
 
 - **getNotificationByIdHandler**  
   - Allows the owner to access the details of a specific notification by `notificationId`, enabling them to view booking details related to their items by users (such as the username of the booking user and booking date).
+
+**(controllers/pricingRulesController.js)**
+
+- **getAllPricingRules**  
+  - Allows the owner to view all pricing rules they have created for their items, giving them control over pricing models for their listings.
+
+- **getPricingRuleById**  
+   - Allows the owner to view the details of a specific pricing rule by pricingRuleId, as long as it pertains to their own items.
+
+- **createPricingRule**  
+   - Owners have permission to create pricing rules specific to their items. This enables them to define item-specific pricing models, such as daily, hourly rates, or discounts based on rental duration.
+
+- **updatePricingRule**  
+   - Owners can update their own pricing rules, giving them the flexibility to adjust pricing based on market conditions or specific requirements.
+
+- **deletePricingRule**  
+   - Allows the owner to delete any pricing rules they have created if the rules are no longer applicable to their items.
+
+
+
+
