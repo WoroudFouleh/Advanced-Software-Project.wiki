@@ -382,3 +382,46 @@ The Logistics Management feature in our project enables users to handle the pick
   - Notifications are sent to users when logistics statuses change to 'in_progress' or when payments are completed.
 
 ---
+Based on your provided code and the table structure for pickup locations, here’s a suggested Wiki entry for the **Pickup Locations** feature:
+
+---
+
+### Core Feature: Pickup Location Management
+
+#### Key Components
+
+1. **View All Pickup Locations**:
+   - **API Endpoint**: `GET /pickup-locations`
+   - **Description**: Retrieves a list of all available pickup locations.
+   - **Returned Data**: Each pickup location includes the following details:
+     - `location_id`: Unique identifier for the pickup location.
+     - `name`: Name of the pickup location (e.g., Station A, Store B).
+     - `address`: Physical address of the pickup location.
+     - `latitude` and `longitude`: Coordinates of the location for mapping purposes.
+     - `working_hours`: Operating hours of the location (e.g., 9:00 AM - 5:00 PM).
+   
+2. **Assign Pickup Location to an Order**:
+   - **API Endpoint**: `POST /booking/:orderId/pickup-location`
+   - **Description**: Assigns a selected pickup location to an existing order by updating the order with the specified `location_id`.
+   - **Parameters**:
+     - `orderId`: The unique identifier of the order (from URL parameters).
+     - `location_id`: The ID of the selected pickup location (from request body).
+   - **Validation**:
+     - Checks if the specified order exists.
+     - Validates that the selected pickup location exists.
+   - **Response**:
+     - On successful assignment, returns a confirmation message along with the order ID and assigned pickup location ID.
+     - Returns appropriate error messages if the order or pickup location is not found.
+
+#### Database Table: `pickup_locations`
+
+The `pickup_locations` table includes the following fields:
+- `location_id`: Primary key for identifying the location.
+- `name`: Descriptive name of the location.
+- `address`: Full address of the pickup point.
+- `latitude` and `longitude`: Used for mapping and distance calculations.
+- `working_hours`: Operating hours in a readable format, indicating when the location is open.
+
+This feature allows users to select convenient pickup points for their orders, streamlining the logistics process and providing clear information on each location’s availability and working hours.
+
+--- 
