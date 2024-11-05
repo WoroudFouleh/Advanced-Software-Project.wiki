@@ -323,3 +323,62 @@ This feature enhances the user experience by analyzing user booking patterns and
   - `last_order_date`: TIMESTAMP - Records the last order date for this category.
 
 ---
+
+### Core Feature: Logistics Management
+
+The Logistics Management feature in our project enables users to handle the pickup and delivery of items efficiently. This feature provides functionality to create, view, update, delete, and retrieve logistics records based on various criteria, such as user ID and status. It also integrates payment handling and notification services for logistics updates.
+
+#### Key Components
+
+1. **Create Logistics**:
+   - **API Endpoint**: `POST /logistics/create`
+   - **Description**: Creates a new logistics entry for the user, specifying pickup and delivery locations, the delivery option (pickup or delivery), and calculating delivery fees based on distance.
+   - **Parameters**: Requires `pickupLocation`, `deliveryAddress`, and `deliveryOption` (either 'pickup' or 'delivery') in the request body.
+   - **Price Calculation**: If the delivery option is 'delivery', a delivery fee is calculated based on the distance between `pickupLocation` and `deliveryAddress`. The final price includes both the item price and the calculated delivery fee.
+
+2. **View Logistics**:
+   - **API Endpoint**: `GET /logistics`
+   - **Description**: Retrieves all logistics records.
+
+3. **Get Logistics by ID**:
+   - **API Endpoint**: `GET /logistics/:id`
+   - **Description**: Fetches a logistics record by its unique ID.
+
+4. **Get Logistics by User ID**:
+   - **API Endpoint**: `GET /logistics/user/:userId`
+   - **Description**: Retrieves all logistics records associated with a specific user.
+
+5. **Get Logistics by Status**:
+   - **API Endpoint**: `GET /logistics/status/:status`
+   - **Description**: Filters logistics records based on their current status (e.g., pending, in_progress, completed).
+
+6. **Update Logistics**:
+   - **API Endpoint**: `PUT /logistics/:id`
+   - **Description**: Allows updating of logistics details, including pickup and delivery locations, option, and status.
+   - **Notification Integration**: If the status is updated to 'in_progress', a notification is sent to the user.
+   
+7. **Delete Logistics**:
+   - **API Endpoint**: `DELETE /logistics/:id`
+   - **Description**: Deletes a logistics entry by ID.
+
+8. **Nearby Locations**:
+   - **API Endpoint**: `GET /logistics/nearby-locations`
+   - **Description**: Finds nearby locations based on user-provided coordinates (latitude and longitude).
+
+9. **Payment Processing**:
+   - **API Endpoint**: `POST /logistics/pay`
+   - **Description**: Processes payments for logistics entries. Supports payment methods such as Visa and cash, with notifications for Visa payments.
+
+#### Supporting Features
+
+- **Delivery Price Calculation**:
+  - Delivery fees are dynamically calculated based on the distance between pickup and delivery locations, using numeric values extracted from the addresses.
+  - A base unit price per distance is applied to determine the delivery price.
+
+- **Role-Based Access Control**:
+  - Access to logistics routes is controlled through permissions. Only users with roles `admin` or `delivery` can perform certain actions.
+
+- **Notification Service**:
+  - Notifications are sent to users when logistics statuses change to 'in_progress' or when payments are completed.
+
+---
