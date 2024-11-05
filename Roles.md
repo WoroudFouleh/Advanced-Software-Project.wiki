@@ -148,6 +148,41 @@
 - **deleteSeason**
   - Removes a season from the database based on its ID.
   - Requires admin authorization and verifies the season’s existence before deletion to ensure data integrity.
+
+**(controllers/logisticsController.js)**
+
+- **createLogistics**
+  - Allows Admin to create new logistics records for any user.
+  - Requires details like `pickupLocation`, `deliveryAddress`, and `deliveryOption`.
+  - Calculates the delivery price based on the distance between pickup and delivery locations.
+  
+- **getLogistics**
+  - Retrieves all logistics entries in the system.
+  - Accessible only by Admin to view the full logistics history.
+
+- **getLogisticsById**
+  - Allows Admin to view a specific logistics entry by ID.
+
+- **updateLogistics**
+  - Admin can modify logistics details, including pickup location, delivery address, delivery option, and status.
+  - If the status changes to "in_progress," a notification is sent to the user.
+
+- **deleteLogistics**
+  - Allows Admin to delete any logistics record by ID.
+
+- **getNearbyLocations**
+  - Admin can retrieve nearby logistics locations based on latitude and longitude coordinates.
+
+- **getLogisticsByUser**
+  - Retrieves all logistics entries associated with a specific user.
+
+- **getLogisticsByStatus**
+  - Filters logistics entries by status (e.g., pending, in_progress, completed) for review and management.
+
+- **processPayment**
+  - Admin can process logistics payments for a specific logistics entry.
+  - Supports Visa and cash payments, with notifications for successful Visa payments.
+
 ---
 
 ### User
@@ -188,6 +223,25 @@
 
 - **getRatingsByItemId**
   - View reviews for a specific item.
+
+**(controllers/logisticsController.js)**
+
+- **createLogistics**
+  - Users can create a logistics entry for their own orders.
+  - Requires `pickupLocation`, `deliveryAddress`, and `deliveryOption`.
+  - Delivery price is calculated based on distance.
+
+- **getLogistics**
+  - Users can view their own logistics entries.
+
+- **getLogisticsById**
+  - Retrieves specific logistics details by ID, limited to the user's own entries.
+
+- **getLogisticsByUser**
+  - Allows users to retrieve all logistics entries associated with their account.
+
+- **processPayment**
+  - Users can make payments for their logistics entries using Visa or cash.
 ---
 
 ### Owner
@@ -246,6 +300,38 @@
 - **deletePricingRule**  
    - Allows the owner to delete any pricing rules they have created if the rules are no longer applicable to their items.
 
+### Delivery
+
+**(controllers/logisticsController.js)**
+
+- **createLogistics**
+  - Allows Delivery personnel to create logistics records.
+  - Requires `pickupLocation`, `deliveryAddress`, and `deliveryOption`.
+  
+- **getLogistics**
+  - Delivery personnel can view all logistics entries they have access to.
+
+- **getLogisticsById**
+  - Retrieves specific logistics entries by ID.
+
+- **updateLogistics**
+  - Delivery personnel can update logistics entries assigned to them, including details like pickup and delivery options.
+  - If the status changes to "in_progress," a notification is sent to the user.
+
+- **deleteLogistics**
+  - Allows Delivery personnel to delete logistics entries they manage.
+
+- **getNearbyLocations**
+  - Delivery personnel can retrieve nearby logistics options to optimize delivery routes.
+
+- **getLogisticsByUser**
+  - Allows Delivery personnel to access logistics entries by user, limited to users within their area of responsibility.
+
+- **getLogisticsByStatus**
+  - Filters logistics entries by status for Delivery personnel to prioritize tasks (e.g., pending deliveries).
+
+- **processPayment**
+  - Allows Delivery personnel to manage payments for logistics services they provide.
 
 
 
