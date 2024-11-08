@@ -125,28 +125,28 @@ Pricing Rules feature allows users (specifically owners and admins) to create, v
 
 ### **Pricing Rules Routes**
 
-1. **POST /api/pricing-rules**  
-   **Endpoint:** `/pricing-rules`  
+1. **POST /api/**  
+   **Endpoint:** `/add_pricing_rule`  
    **Access Control:** Available to owners only  
    **Description:** Creates a new pricing rule for the authenticated owner.
 
-2. **GET /api/pricing-rules**  
-   **Endpoint:** `/pricing-rules`  
+2. **GET /api/**  
+   **Endpoint:** `/list_pricing_rules`  
    **Access Control:** Admin can see all rules, owner sees only their own rules.  
    **Description:** Retrieves all pricing rules based on the user’s role.
 
-3. **GET /api/pricing-rules/:id**  
-   **Endpoint:** `/pricing-rules/:id`  
+3. **GET /api/**  
+   **Endpoint:** `/getPricingRuleById/:id`  
    **Access Control:** Admin or owner of the rule.  
    **Description:** Retrieves a specific pricing rule by ID.
 
-4. **PUT /api/pricing-rules/:id**  
-   **Endpoint:** `/pricing-rules/:id`  
+4. **PUT /api/**  
+   **Endpoint:** `/update_pricing_rule/:id`  
    **Access Control:** Admin or owner of the rule.  
    **Description:** Updates an existing pricing rule by ID.
 
 5. **DELETE /api/pricing-rules/:id**  
-   **Endpoint:** `/pricing-rules/:id`  
+   **Endpoint:** `/deletePricingRule/:id`  
    **Access Control:** Admin or owner of the rule.  
    **Description:** Deletes a pricing rule by ID.
 
