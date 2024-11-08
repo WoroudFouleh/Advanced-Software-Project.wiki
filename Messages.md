@@ -1,4 +1,4 @@
-### Collaborative Messaging API
+### Messaging API
 
 The Collaborative Messaging API facilitates secure, role-based communication within the system, allowing specific interactions between defined user roles. This API enforces privacy by restricting message exchanges to approved role pairs, ensuring admins cannot access user messages.
 
