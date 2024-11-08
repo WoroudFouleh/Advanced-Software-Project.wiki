@@ -63,6 +63,95 @@ The "Item Listings for Rent" feature allows users to view and search for items a
 
 ---
 
+### Core Feature: Rental Management and Pricing
+
+**Feature Description**  
+Pricing Rules feature allows users (specifically owners and admins) to create, view, update, and delete pricing rules for items on the platform. Pricing rules help manage how items are priced based on various factors such as rental duration, seasonal pricing, or special discounts.
+
+
+---
+
+### **Pricing Rules Model **
+
+1. **getAllPricingRules**  
+   **Description:** Retrieves all pricing rules, filtering by role. Admin can see all rules, while owners can only see their own.  
+   **Database Query:** `SELECT * FROM pricing_rules`  
+
+2. **getPricingRuleById**  
+   **Description:** Fetches a specific pricing rule by its ID, checking if the user is authorized to view it.  
+   **Parameters:** `id` (the identifier of the pricing rule)  
+   **Database Query:** `SELECT * FROM pricing_rules WHERE id = ?`  
+
+3. **createPricingRule**  
+   **Description:** Creates a new pricing rule for the logged-in owner.  
+   **Parameters:** Pricing rule data (e.g., start_date, end_date, pricing model)  
+   **Database Query:** `INSERT INTO pricing_rules (start_date, end_date, price_model, created_by) VALUES (?, ?, ?, ?)`  
+
+4. **updatePricingRule**  
+   **Description:** Updates an existing pricing rule if the user is authorized (either owner or admin).  
+   **Parameters:** `id`, `updatedData` (fields to be updated)  
+   **Database Query:** `UPDATE pricing_rules SET start_date = ?, end_date = ?, price_model = ? WHERE id = ? AND created_by = ?`  
+
+5. **deletePricingRule**  
+   **Description:** Deletes a pricing rule if the user is the owner or admin.  
+   **Parameters:** `id` (the identifier of the pricing rule)  
+   **Database Query:** `DELETE FROM pricing_rules WHERE id = ? AND created_by = ?`
+
+---
+
+### **Pricing Rules Controller**
+
+1. **getAllPricingRules**  
+   **Access Control:** Admin can view all rules, owner can view their own rules.  
+   **Functionality:** Calls the `getAllPricingRules` function from the model, returning pricing rules based on user roles.
+
+2. **getPricingRuleById**  
+   **Access Control:** Available to admins and owners of the rule.  
+   **Functionality:** Retrieves a specific pricing rule by ID if the user has permission.
+
+3. **createPricingRule**  
+   **Access Control:** Available to owners only.  
+   **Functionality:** Creates a new pricing rule by calling the model function with provided data.
+
+4. **updatePricingRule**  
+   **Access Control:** Available to admins and the owner of the rule.  
+   **Functionality:** Updates a pricing rule based on ID and provided data, ensuring proper authorization.
+
+5. **deletePricingRule**  
+   **Access Control:** Available to admins and the owner of the rule.  
+   **Functionality:** Deletes the pricing rule if the user is authorized.
+
+---
+
+### **Pricing Rules Routes**
+
+1. **POST /api/pricing-rules**  
+   **Endpoint:** `/pricing-rules`  
+   **Access Control:** Available to owners only  
+   **Description:** Creates a new pricing rule for the authenticated owner.
+
+2. **GET /api/pricing-rules**  
+   **Endpoint:** `/pricing-rules`  
+   **Access Control:** Admin can see all rules, owner sees only their own rules.  
+   **Description:** Retrieves all pricing rules based on the user’s role.
+
+3. **GET /api/pricing-rules/:id**  
+   **Endpoint:** `/pricing-rules/:id`  
+   **Access Control:** Admin or owner of the rule.  
+   **Description:** Retrieves a specific pricing rule by ID.
+
+4. **PUT /api/pricing-rules/:id**  
+   **Endpoint:** `/pricing-rules/:id`  
+   **Access Control:** Admin or owner of the rule.  
+   **Description:** Updates an existing pricing rule by ID.
+
+5. **DELETE /api/pricing-rules/:id**  
+   **Endpoint:** `/pricing-rules/:id`  
+   **Access Control:** Admin or owner of the rule.  
+   **Description:** Deletes a pricing rule by ID.
+
+---
+
 ### Core Feature: Revenue Model for Item Rentals
 
 **Feature Description**  
